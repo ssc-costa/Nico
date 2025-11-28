@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>NicoMobility – Move Different.</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Poppins', 'system-ui', 'sans-serif'],
+            body: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            nm: {
+              bg: '#020617',       // very dark
+              card: '#020617',
+              accent: '#0ea5e9',   // sky-500
+              accentSoft: '#06b6d4', // cyan-500
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <!-- Fonts (optional) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="bg-nm-bg text-slate-100 font-body antialiased">
+  <!-- Background glow -->
+  <div class="pointer-events-none fixed inset-0 -z-10">
+    <div class="absolute -top-32 -left-20 h-72 w-72 rounded-full bg-cyan-500/20 blur-3xl"></div>
+    <div class="absolute bottom-0 right-0 h-96 w-96 rounded-full bg-sky-500/10 blur-3xl"></div>
+  </div>
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/70 bg-slate-950/70 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 md:px-6">
+      <a href="#top" class="flex items-center gap-2">
+        <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-tr from-cyan-500 to-sky-400 shadow-lg shadow-cyan-500/30">
+          <span class="text-lg font-bold tracking-tight text-slate-950">NM</span>
+        </div>
+        <div class="leading-tight">
+          <div class="font-display text-lg font-semibold tracking-tight">NicoMobility</div>
+          <div class="text-xs uppercase tracking-[0.2em] text-slate-400">Move Different</div>
+        </div>
+      </a>
+
+      <nav class="hidden items-center gap-6 text-sm md:flex">
+        <a href="#models" class="text-slate-300 hover:text-white transition">Models</a>
+        <a href="#why" class="text-slate-300 hover:text-white transition">Why Nico</a>
+        <a href="#stories" class="text-slate-300 hover:text-white transition">Stories</a>
+        <a href="#contact" class="text-slate-300 hover:text-white transition">Contact</a>
+        <a href="#models"
+           class="rounded-full bg-gradient-to-r from-cyan-500 to-sky-500 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-slate-950 shadow-lg shadow-cyan-500/40 hover:shadow-sky-500/40">
+          Explore Models
+        </a>
+      </nav>
+
+      <!-- Mobile burger (no JS, just anchor – you can wire later) -->
+      <button class="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-700/60 bg-slate-900/80">
+        <span class="sr-only">Menu</span>
+        <div class="space-y-1.5">
+          <span class="block h-[2px] w-4 rounded bg-slate-200"></span>
+          <span class="block h-[2px] w-3 rounded bg-slate-400"></span>
+          <span class="block h-[2px] w-5 rounded bg-slate-200"></span>
+        </div>
+      </button>
+    </div>
+  </header>
+
+  <main id="top" class="mx-auto max-w-6xl px-4 md:px-6">
+    <!-- HERO -->
+    <section class="grid min-h-[80vh] items-center gap-10 py-12 md:grid-cols-2 md:py-20">
+      <!-- Left: text -->
+      <div class="space-y-8">
+        <p class="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/5 px-3 py-1 text-xs font-medium uppercase tracking-[0.25em] text-cyan-300">
+          <span class="h-1.5 w-1.5 rounded-full bg-cyan-400 shadow shadow-cyan-400/50"></span>
+          Electric mobility with attitude
+        </p>
+
+        <div class="space-y-4">
+          <h1 class="font-display text-4xl font-extrabold tracking-tight sm:text-5xl md:text-6xl">
+            Mobility scooters<br />
+            <span class="bg-gradient-to-r from-cyan-400 via-sky-400 to-cyan-200 bg-clip-text text-transparent">
+              that don&apos;t play nice.
+            </span>
+          </h1>
+          <p class="max-w-xl text-sm text-slate-300 sm:text-base">
+            Forget “old and slow”. NicoMobility designs electric scooters that look sharp, ride smooth
+            and hit the streets with real presence. Night-ready, city-proof, bad-boy approved.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="#models"
+             class="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-cyan-500 to-sky-500 px-6 py-3 text-sm font-semibold text-slate-950 shadow-xl shadow-cyan-500/40 transition hover:translate-y-0.5 hover:shadow-sky-500/40">
+            Explore models
+            <span class="inline-block transition group-hover:translate-x-1">➜</span>
+          </a>
+          <a href="#contact"
+             class="inline-flex items-center gap-2 rounded-full border border-slate-700 bg-slate-900/70 px-5 py-2.5 text-sm font-medium text-slate-200 hover:border-cyan-500/60 hover:text-white">
+            Book a test ride
+          </a>
+        </div>
+
+        <div class="flex flex-wrap gap-6 pt-4 text-xs text-slate-400 sm:text-sm">
+          <div>
+            <div class="text-slate-200">10+ years</div>
+            Experience in mobility solutions
+          </div>
+          <div>
+            <div class="text-slate-200">Up to 40 km</div>
+            Real-world range per charge
+          </div>
+          <div>
+            <div class="text-slate-200">EU compliant</div>
+            Built for European streets
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: scooter card mock -->
+      <div class="relative">
+        <div class="pointer-events-none absolute inset-0 -z-10">
+          <div class="absolute left-1/2 top-0 h-40 w-40 -translate-x-1/2 rounded-full bg-cyan-500/40 blur-3xl"></div>
+        </div>
+
+        <div class="group relative rounded-3xl border border-slate-800/80 bg-gradient-to-br from-slate-900 via-slate-950 to-slate-950/95 p-5 shadow-[0_20px_70px_rgba(8,47,73,0.8)]">
+          <!-- Top badge -->
+          <div class="mb-4 flex items-center justify-between gap-3">
+            <div class="inline-flex items-center gap-2 rounded-full bg-slate-900/80 px-3 py-1 text-[11px] text-slate-300">
+              <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+              Urban Pro Series
+            </div>
+            <div class="text-[11px] uppercase tracking-[0.2em] text-cyan-300">
+              2025 · Night spec
+            </div>
+          </div>
+
+          <!-- Fake “image” block – replace with real img later -->
+          <div class="relative overflow-hidden rounded-2xl border border-slate-800 bg-gradient-to-br from-slate-900 via-slate-900 to-slate-950">
+            <div class="absolute inset-x-10 bottom-6 h-28 rounded-full bg-slate-950/90 blur-2xl"></div>
+            <!-- Scooter silhouette -->
+            <div class="relative flex h-64 items-center justify-center">
+              <div class="absolute inset-10 rounded-[999px] border border-cyan-500/30 bg-gradient-to-r from-cyan-500/10 via-sky-500/10 to-cyan-300/10 blur-3xl"></div>
+              <div class="relative flex w-full max-w-xs flex-col items-center">
+                <!-- Frame -->
+                <div class="h-24 w-full max-w-[260px] rounded-[999px] border border-slate-700/80 bg-slate-900/90 shadow-inner shadow-slate-900/90">
+                  <div class="flex h-full items-center justify-between px-5">
+                    <!-- Handlebar -->
+                    <div class="flex flex-col items-center gap-2">
+                      <div class="h-1 w-16 rounded-full bg-slate-400/80"></div>
+                      <div class="h-7 w-7 rounded-full border border-cyan-400/40 bg-slate-800/80 shadow shadow-cyan-500/40"></div>
+                    </div>
+                    <!-- Seat -->
+                    <div class="mt-4 h-14 w-20 rounded-2xl bg-slate-800/90 shadow-inner shadow-slate-950"></div>
+                  </div>
+                </div>
+                <!-- Deck -->
+                <div class="-mt-4 h-4 w-40 rounded-full bg-slate-700/90 shadow shadow-black/80"></div>
+                <!-- Wheels -->
+                <div class="mt-2 flex w-full max-w-[260px] items-center justify-between px-3">
+                  <div class="h-16 w-16 rounded-full bg-slate-900 shadow-[0_0_0_2px_rgba(15,23,42,1)] shadow-cyan-500/40 flex items-center justify-center">
+                    <div class="h-11 w-11 rounded-full border border-slate-600/80 flex items-center justify-center">
+                      <div class="h-4 w-4 rounded-full bg-slate-300"></div>
+                    </div>
+                  </div>
+                  <div class="h-16 w-16 rounded-full bg-slate-900 shadow-[0_0_0_2px_rgba(15,23,42,1)] shadow-cyan-500/40 flex items-center justify-center">
+                    <div class="h-11 w-11 rounded-full border border-slate-600/80 flex items-center justify-center">
+                      <div class="h-4 w-4 rounded-full bg-slate-300"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tag line -->
+            <div class="border-t border-slate-800/90 px-4 py-3 text-xs text-slate-300/90">
+              <div class="flex items-center justify-between gap-3">
+                <span>NightRider X · 1000W peak · Hydraulic brakes</span>
+                <span class="rounded-full bg-cyan-500/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-cyan-300">
+                  Nico Edition
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Specs -->
+          <div class="mt-4 grid grid-cols-3 gap-3 text-[11px] text-slate-300 sm:text-xs">
+            <div class="rounded-2xl border border-slate-800 bg-slate-950/70 px-3 py-2">
+              <div class="text-[10px] uppercase tracking-[0.25em] text-slate-500">
+                Range
+              </div>
+              <div class="font-semibold text-slate-100">Up to 40 km</div>
+            </div>
+            <div class="rounded-2xl border border-slate-800 bg-slate-950/70 px-3 py-2">
+              <div class="text-[10px] uppercase tracking-[0.25em] text-slate-500">
+                Speed
+              </div>
+              <div class="font-semibold text-slate-100">Up to 15 km/h</div>
+            </div>
+            <div class="rounded-2xl border border-slate-800 bg-slate-950/70 px-3 py-2">
+              <div class="text-[10px] uppercase tracking-[0.25em] text-slate-500">
+                Capacity
+              </div>
+              <div class="font-semibold text-slate-100">150 kg rated</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODELS -->
+    <section id="models" class="space-y-8 py-12 md:py-16">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h2 class="font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+            Pick your weapon.
+          </h2>
+          <p class="mt-2 max-w-xl text-sm text-slate-400">
+            From compact city crawlers to max-comfort cruisers, every NicoMobility scooter is
+            tuned for real life: narrow streets, tight corners, rough pavement – no problem.
+          </p>
+        </div>
+        <div class="text-xs text-slate-400">
+          Street-legal, CE certified, service & support included.
+        </div>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-3">
+        <!-- Card 1 -->
+        <article class="group flex flex-col rounded-3xl border border-slate-800 bg-slate-950/80 p-4 shadow-[0_18px_40px_rgba(8,47,73,0.55)] transition hover:-translate-y-1 hover:border-cyan-500/60 hover:shadow-cyan-500/40">
+          <div class="mb-3 flex items-center justify-between text-[11px] text-slate-400">
+            <span class="rounded-full bg-slate-900/80 px-3 py-1 text-[10px] uppercase tracking-[0.2em] text-cyan-300">
+              City Stealth
+            </span>
+            <span>From € / POA</span>
+          </div>
+          <div class="mb-4 h-32 rounded-2xl bg-gradient-to-br from-cyan-500/20 via-slate-900 to-slate-950"></div>
+          <h3 class="mb-1 font-medium text-slate-50">Nico Stealth Mini</h3>
+          <p class="mb-4 text-sm text-slate-400">
+            Compact, agile and dead quiet. Built for tight pavements, lifts and busy city centres.
+          </p>
+          <dl class="mt-auto grid grid-cols-2 gap-2 text-xs text-slate-300">
+            <div>
+              <dt class="text-[10px] uppercase tracking-[0.25em] text-slate-500">Range</dt>
+              <dd>Up to 25 km</dd>
+            </div>
+            <div>
+              <dt class="text-[10px] uppercase tracking-[0.25em] text-slate-500">Top speed</dt>
+              <dd>10 km/h</dd>
+            </div>
+            <div>
+              <dt class="text-[10px] uppercase tracking-[0.25em] text-slate-500">Weight</dt>
+              <dd>Lightweight frame</dd>
+            </div>
+            <div>
+              <dt class="text-[10px] uppercase tracking-[0.25em] text-slate-500">Use</dt>
+              <dd>Indoor / city</dd>
+            </div>
+          </dl>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="group flex flex-col rounded-3xl border border-slate-800 bg-slate-950/80 p-4 shadow-[0_18px_50px_rgba(8,47,73,0.7)] ring-1 ring-cyan-500/40 transition hover:-translate-y-1.5 hover:shadow-cyan-500/50">
+          <div class="mb-3 flex items-center justify-between text-[11px] text-slate-400">
+            <span class="rounded-full bg-gradient-to-r from-cyan-500/20 to-sky-500/20 px-3 py-1 text-[10px] uppercase tracking-[0.2em] text-cyan-200">
+              Flagship · Best seller
+            </span>
+            <span>From € / POA</span>
+          </div>
+          <div class="mb-4 h-32 rounded-2xl bg-gradient-to-br from-sky-500/30 via-slate-900 to-slate-950"></div>
+          <h3 class="mb-1 font-medium text-slate-50">Nico NightRider X</h3>
+          <p class="mb-4 text-sm text-slate-400">
+            Full-suspension, LED-lit and ready to roll after dark. Your everyday ride, but louder.
+          </p>
+          <dl class="mt-auto grid grid-cols-2 gap-2 text-xs text-slate-300">
+            <div>
+              <dt class="text-[10px] uppercase tracking-[0.25em] text-slate-500">Range</dt>
+              <dd>Up to 40 km</dd>
+            </div>
+            <div>
+              <dt class="text-[10px] uppercase tracking-[0.25em] text-slate-500">Top speed</dt>
+              <dd>15 km/h</dd>
+            </div>
+            <div>
+              <dt class="text-[10px] uppercase tracking-[0.25em] text-slate-500">Suspension</dt>
+              <dd>Front &amp; rear</dd>
+            </div>
+            <div>
+              <dt class="text-[10px] uppercase tracking-[0.25em] text-slate-500">Lighting</dt>
+              <dd>360° LED pack</dd>
+            </div>
+          </dl>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="group flex flex-col rounded-3xl border border-slate-800 bg-slate-950/80 p-4 shadow-[0_18px_40px_rgba(8,47,73,0.55)] transition hover:-translate-y-1 hover:border-cyan-500/60 hover:shadow-cyan-500/40">
+          <div class="mb-3 flex items-center justify-between text-[11px] text-slate-400">
+            <span class="rounded-full bg-slate-900/80 px-3 py-1 text-[10px] uppercase tracking-[0.2em] text-cyan-300">
+              Long Range
+            </span>
+            <span>From € / POA</span>
+          </div>
+          <div class="mb-4 h-32 rounded-2xl bg-gradient-to-br from-cyan-500/15 via-slate-900 to-slate-950"></div>
+          <h3 class="mb-1 font-medium text-slate-50">Nico Horizon Max</h3>
+          <p class="mb-4 text-sm text-slate-400">
+            Big battery, wide seat, fat tyres. Built for all-day missions without worrying about charge.
+          </p>
+          <dl class="mt-auto grid grid-cols-2 gap-2 text-xs text-slate-300">
+            <div>
+              <dt class="text-[10px] uppercase tracking-[0.25em] text-slate-500">Range</dt>
+              <dd>Up to 55 km</dd>
+            </div>
+            <div>
+              <dt class="text-[10px] uppercase tracking-[0.25em] text-slate-500">Top speed</dt>
+              <dd>12 km/h</dd>
+            </div>
+            <div>
+              <dt class="text-[10px] uppercase tracking-[0.25em] text-slate-500">Comfort</dt>
+              <dd>Maxi seat &amp; armrests</dd>
+            </div>
+            <div>
+              <dt class="text-[10px] uppercase tracking-[0.25em] text-slate-500">Use</dt>
+              <dd>All-day / touring</dd>
+            </div>
+          </dl>
+        </article>
+      </div>
+    </section>
+
+    <!-- WHY NICO -->
+    <section id="why" class="space-y-8 py-12 md:py-16">
+      <div class="max-w-xl">
+        <h2 class="font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+          Why NicoMobility hits different.
+        </h2>
+        <p class="mt-2 text-sm text-slate-400">
+          We&apos;re not here to sell anonymous catalog scooters. Every Nico build is specified,
+          tuned and delivered like a personal project – with backup when you need it.
+        </p>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-3">
+        <div class="rounded-3xl border border-slate-800 bg-slate-950/80 p-5">
+          <div class="mb-3 text-sm font-semibold text-slate-100">
+            Built for real streets
+          </div>
+          <p class="text-sm text-slate-400">
+            Heavy-duty frames, proper brakes and tyres that can handle broken pavements, ramps and curbs.
+          </p>
+        </div>
+        <div class="rounded-3xl border border-slate-800 bg-slate-950/80 p-5">
+          <div class="mb-3 text-sm font-semibold text-slate-100">
+            Service that actually answers
+          </div>
+          <p class="text-sm text-slate-400">
+            Setup, delivery and local support. Need tuning or a new battery? We&apos;re one call away.
+          </p>
+        </div>
+        <div class="rounded-3xl border border-slate-800 bg-slate-950/80 p-5">
+          <div class="mb-3 text-sm font-semibold text-slate-100">
+            Style on your terms
+          </div>
+          <p class="text-sm text-slate-400">
+            Colour packs, lighting options and accessories so your scooter feels like yours – not hospital gear.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- STORIES -->
+    <section id="stories" class="space-y-8 py-12 md:py-16">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h2 class="font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+            Real riders. Real stories.
+          </h2>
+          <p class="mt-2 max-w-xl text-sm text-slate-400">
+            Independence doesn&apos;t have an age limit. Our riders use Nico scooters to hit the market,
+            see friends, go to gigs – and stay out late.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-2">
+        <article class="rounded-3xl border border-slate-800 bg-slate-950/80 p-5">
+          <p class="text-sm text-slate-300">
+            &ldquo;With my NightRider X, I don&apos;t have to plan my day around taxis anymore.
+            I pull up to the bar and people compliment the scooter.&rdquo;
+          </p>
+          <div class="mt-4 flex items-center gap-3 text-sm">
+            <div class="h-9 w-9 rounded-full bg-gradient-to-br from-cyan-500/40 to-slate-900"></div>
+            <div>
+              <div class="font-medium text-slate-100">Alex, 41</div>
+              <div class="text-xs text-slate-400">Urban rider · City centre</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="rounded-3xl border border-slate-800 bg-slate-950/80 p-5">
+          <p class="text-sm text-slate-300">
+            &ldquo;I thought mobility scooters were all grey and slow. Now my grandkids ask if
+            they can &lsquo;borrow my wheels&rsquo; for photos.&rdquo;
+          </p>
+          <div class="mt-4 flex items-center gap-3 text-sm">
+            <div class="h-9 w-9 rounded-full bg-gradient-to-br from-sky-500/40 to-slate-900"></div>
+            <div>
+              <div class="font-medium text-slate-100">Maria, 68</div>
+              <div class="text-xs text-slate-400">Market runs · Beach walks</div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CTA STRIP -->
+    <section class="py-10">
+      <div class="overflow-hidden rounded-3xl border border-cyan-500/40 bg-gradient-to-r from-cyan-500/20 via-slate-950 to-sky-500/20 p-6 sm:p-8">
+        <div class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+          <div>
+            <h3 class="font-display text-xl font-semibold tracking-tight sm:text-2xl">
+              Ready to move different?
+            </h3>
+            <p class="mt-2 max-w-xl text-sm text-slate-100/90">
+              Tell us about your terrain, your day-to-day and your style. We&apos;ll match you with a
+              scooter that fits – and set up a no-pressure test ride.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <a href="#contact"
+               class="inline-flex items-center gap-2 rounded-full bg-slate-950/90 px-6 py-3 text-sm font-semibold text-cyan-300 shadow-lg shadow-black/70 ring-1 ring-cyan-500/50 hover:text-cyan-100">
+              Contact NicoMobility
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="space-y-8 py-12 md:py-16">
+      <div class="max-w-xl">
+        <h2 class="font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+          Let&apos;s talk rides.
+        </h2>
+        <p class="mt-2 text-sm text-slate-400">
+          Drop your details and how you plan to use your scooter. We&apos;ll get back with model
+          suggestions, pricing and test-ride options.
+        </p>
+      </div>
+
+      <div class="grid gap-8 md:grid-cols-[minmax(0,1.1fr),minmax(0,0.9fr)]">
+        <!-- Form (static – hook it to anything) -->
+        <form class="space-y-4 rounded-3xl border border-slate-800 bg-slate-950/80 p-5">
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label class="mb-1 block text-xs font-medium text-slate-300">Name</label>
+              <input
+                type="text"
+                class="w-full rounded-xl border border-slate-700 bg-slate-900/80 px-3 py-2.5 text-sm text-slate-100 outline-none placeholder:text-slate-500 focus:border-cyan-500"
+                placeholder="Your name" />
+            </div>
+            <div>
+              <label class="mb-1 block text-xs font-medium text-slate-300">Email</label>
+              <input
+                type="email"
+                class="w-full rounded-xl border border-slate-700 bg-slate-900/80 px-3 py-2.5 text-sm text-slate-100 outline-none placeholder:text-slate-500 focus:border-cyan-500"
+                placeholder="you@example.com" />
+            </div>
+          </div>
+
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label class="mb-1 block text-xs font-medium text-slate-300">Phone</label>
+              <input
+                type="tel"
+                class="w-full rounded-xl border border-slate-700 bg-slate-900/80 px-3 py-2.5 text-sm text-slate-100 outline-none placeholder:text-slate-500 focus:border-cyan-500"
+                placeholder="+34 …" />
+            </div>
+            <div>
+              <label class="mb-1 block text-xs font-medium text-slate-300">Where do you ride?</label>
+              <input
+                type="text"
+                class="w-full rounded-xl border border-slate-700 bg-slate-900/80 px-3 py-2.5 text-sm text-slate-100 outline-none placeholder:text-slate-500 focus:border-cyan-500"
+                placeholder="City, area, terrain" />
+            </div>
+          </div>
+
+          <div>
+            <label class="mb-1 block text-xs font-medium text-slate-300">How will you use it?</label>
+            <textarea
+              rows="4"
+              class="w-full rounded-xl border border-slate-700 bg-slate-900/80 px-3 py-2.5 text-sm text-slate-100 outline-none placeholder:text-slate-500 focus:border-cyan-500"
+              placeholder="Daily errands, nights out, beach runs, long range…"></textarea>
+          </div>
+
+          <button
+            type="submit"
+            class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-cyan-500 to-sky-500 px-5 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-cyan-500/40 hover:translate-y-0.5 hover:shadow-sky-500/40">
+            Send message
+          </button>
+        </form>
+
+        <!-- Contact info -->
+        <div class="space-y-5 text-sm text-slate-300">
+          <div class="rounded-3xl border border-slate-800 bg-slate-950/80 p-5">
+            <div class="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+              Direct contact
+            </div>
+            <p class="mb-2">
+              Email: <span class="text-cyan-300">info@nicomobility.com</span><br />
+              Phone: <span class="text-cyan-300">+34 ··· ··· ···</span>
+            </p>
+            <p class="text-xs text-slate-400">
+              Call us for availability, trade-ins, finance options and service slots.
+            </p>
+          </div>
+
+          <div class="rounded-3xl border border-slate-800 bg-slate-950/80 p-5">
+            <div class="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+              Showroom / test rides
+            </div>
+            <p class="text-sm text-slate-300">
+              Visit our showroom or book a home demo. We bring the scooter, you bring the attitude.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-slate-800/80 bg-slate-950/90">
+    <div class="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-5 text-xs text-slate-500 md:flex-row md:items-center md:justify-between md:px-6">
+      <div>
+        © <span id="year"></span> NicoMobility. All rights reserved.
+      </div>
+      <div class="flex flex-wrap gap-4">
+        <span>Designed to move different.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Simple dynamic year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
